@@ -1,0 +1,49 @@
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+plugins {
+    id 'antlr'
+}
+
+dependencies {
+    antlr "org.antlr:antlr4:4.13.1"
+    implementation 'org.antlr:antlr4-runtime:4.13.1'
+    implementation project(":eventmesh-connector-plugin:eventmesh-connector-api")
+    implementation 'io.cloudevents:cloudevents-core'
+    implementation 'org.slf4j:slf4j-api'
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+}
+
+generateGrammarSource {
+    arguments += ['-package', 'org.apache.eventmesh.connector.jdbc.antlr4.autogeneration', '-visitor']
+}
+
+// Gradle 8.7 validation: packageSources (sources jar) consumes the ANTLR-generated
+// sources dir but does not depend on generateGrammarSource, which can order tasks
+// incorrectly. Declare the dependency explicitly so the sources jar always runs after.
+tasks.named('packageSources') {
+    dependsOn tasks.named('generateGrammarSource')
+}
+
+// ANTLR emits generated sources flat under build/generated-src/antlr/main (no package
+// sub-dirs), so the root project's package-path based checkstyle excludes cannot match
+// them. Strip that tree from checkstyle input here to avoid tens of thousands of
+// generated-code warnings failing the build.
+tasks.withType(Checkstyle).configureEach {
+    exclude { it.file.absolutePath.replace(File.separatorChar, (char) '/').contains('/build/generated-src/antlr/') }
+}
