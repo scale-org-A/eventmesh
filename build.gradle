@@ -864,7 +864,7 @@ subprojects {
 
             dependency "com.alibaba.nacos:nacos-client:2.4.1"
 
-            dependency 'org.apache.zookeeper:zookeeper:3.9.2'
+            dependency 'org.apache.zookeeper:zookeeper:3.10.0'
             dependency "org.apache.curator:curator-client:${curatorVersion}"
             dependency "org.apache.curator:curator-framework:${curatorVersion}"
             dependency "org.apache.curator:curator-recipes:${curatorVersion}"
