@@ -42,7 +42,7 @@ dependencies {
     implementation 'org.rocksdb:rocksdbjni:8.8.1'
 
     // Meta 后端 (NacosMetaStore)
-    implementation 'com.alibaba.nacos:nacos-client:2.1.1'
+    implementation 'com.alibaba.nacos:nacos-client:2.5.5'
 
     implementation 'com.fasterxml.jackson.core:jackson-databind'
 
