@@ -39,7 +39,7 @@ dependencies {
     implementation 'io.netty:netty-all'
 
     // Self-managed distribution offset store (uni §12.6.3)
-    implementation 'org.rocksdb:rocksdbjni:8.8.1'
+    implementation 'org.rocksdb:rocksdbjni:8.11.5'
 
     // Meta 后端 (NacosMetaStore)
     implementation 'com.alibaba.nacos:nacos-client:2.1.1'
