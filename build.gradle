@@ -860,7 +860,7 @@ subprojects {
             dependency "com.github.seancfoley:ipaddress:5.5.0"
             dependency "com.google.code.gson:gson:2.11.0"
 
-            dependency "org.javassist:javassist:3.30.2-GA"
+            dependency "org.javassist:javassist:3.33.0-GA"
 
             dependency "com.alibaba.nacos:nacos-client:2.4.1"
 
